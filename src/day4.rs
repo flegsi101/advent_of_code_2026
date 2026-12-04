@@ -5,13 +5,11 @@ pub fn run(disabled: bool) {
         return;
     }
 
-    let input = read_to_string("res/day4.txt").unwrap();
-    let mut total_costs = 0;
-    for line in input.lines() {
-        total_costs += min_cost(line);
-    }
+    let input = read_to_string("res/day4.txt")
+        .unwrap()
+        .replace(['\n', '\r'], "");
 
-    println!("Costs: {}", total_costs)
+    println!("Costs: {}", min_cost(&input));
 }
 
 fn min_cost(line: &str) -> usize {
