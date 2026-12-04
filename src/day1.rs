@@ -1,6 +1,9 @@
 use std::{collections::HashMap, fs::read_to_string};
 
-pub fn run() {
+pub fn run(disabled: bool) {
+    if disabled {
+        return;
+    }
     println!("--- Day 1: Dusty Shed ---");
     part1();
     part2();
