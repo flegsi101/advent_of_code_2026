@@ -10,7 +10,7 @@ pub struct Lights {
 pub struct Grid {
     pub height: usize,
     pub width: usize,
-    data: Vec<Vec<usize>>,
+    pub data: Vec<Vec<usize>>,
 }
 
 impl Grid {
