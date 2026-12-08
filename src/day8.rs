@@ -3,25 +3,36 @@ pub fn run(disabled: bool) {
         return;
     }
 
-    let password = dbg!(generate("vpfbcgqd", 1400, 16));
+    let password = dbg!(generate("vpfbcgqd", 1400 + 100000000000000, 16));
     println!("{password}");
 }
 
 fn generate(seed: &str, start: usize, length: usize) -> String {
-    let required_lenght = start + length;
-    let mut chars: Vec<char> = seed.chars().collect();
+    (0..length)
+        .into_iter()
+        .map(|i| get_char_for_position(seed, start - 1 + i))
+        .collect()
+}
 
-    let mut iteration = 1;
-    while chars.len() < required_lenght {
-        let sub_start = iteration - 1;
-        let sub_end = sub_start + iteration;
-        let mut append: Vec<char> = chars[sub_start..sub_end].to_vec();
-        append.reverse();
-        chars.append(&mut append);
-        iteration += 1;
+fn get_char_for_position(seed: &str, pos: usize) -> char {
+    let chars: Vec<char> = seed.chars().collect();
+    if pos < chars.len() {
+        chars[pos]
+    } else {
+        let (i, end) = iteration_info(pos, chars.len());
+
+        let pi = (pos as isize - end as isize) * -1;
+        let si = i as isize - 1 + pi;
+        get_char_for_position(seed, si as usize)
     }
+}
 
-    let start_index = start - 1;
-    let end_index = start_index + length;
-    chars[start_index..end_index].iter().collect()
+fn iteration_info(pos: usize, len: usize) -> (usize, usize) {
+    let mut i = 0;
+    let mut p = len - 1;
+    while p + i < pos {
+        p += i;
+        i += 1;
+    }
+    (i, p + i)
 }
