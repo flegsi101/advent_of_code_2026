@@ -6,6 +6,7 @@ mod day5;
 mod day6;
 mod day7;
 mod day8;
+mod day9;
 
 fn main() {
     day1::run(true);
@@ -15,5 +16,6 @@ fn main() {
     day5::run(true);
     day6::run(true);
     day7::run(true);
-    day8::run(false);
+    day8::run(true);
+    day9::run(false);
 }
