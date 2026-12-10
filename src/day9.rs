@@ -1,5 +1,5 @@
 use std::{
-    fmt::{self, Display, format},
+    fmt::{self, Display},
     fs::read_to_string,
 };
 
