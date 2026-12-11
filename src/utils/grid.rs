@@ -1,6 +1,6 @@
-use std::ops::{Add, Index, Sub};
+use std::ops::{Add, Index, IndexMut, Sub};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Coords {
     pub x: isize,
     pub y: isize,
@@ -25,6 +25,26 @@ impl Coords {
 
     pub fn left(&self, rhs: usize) -> Coords {
         Coords { x: self.x, y: self.y.sub(rhs as isize) }
+    }
+
+    pub fn up_save(&self, rhs: usize) -> Option<Coords> {
+        let y = self.y.sub(rhs as isize);
+        if y.lt(&0) { None } else { Some(Coords { x: self.x, y }) }
+    }
+
+    pub fn right_save(&self, rhs: usize, width: &isize) -> Option<Coords> {
+        let x = self.x.add(rhs as isize);
+        if x.ge(width) { None } else { Some(Coords { x, y: self.y }) }
+    }
+
+    pub fn down_save(&self, rhs: usize, height: &isize) -> Option<Coords> {
+        let y = self.y.add(rhs as isize);
+        if y.ge(height) { None } else { Some(Coords { x: self.x, y }) }
+    }
+
+    pub fn left_save(&self, rhs: usize) -> Option<Coords> {
+        let x = self.x.sub(rhs as isize);
+        if x.lt(&0) { None } else { Some(Coords { x, y: self.y }) }
     }
 
     pub fn to_idx(&self, width: usize) -> usize {
@@ -86,8 +106,12 @@ impl<T: Copy> Grid<T> {
         Grid { width, height, cells }
     }
 
+    pub fn by(width: usize, height: usize, initial: T) -> Self {
+        Grid { width, height, cells: vec![initial; width * height] }
+    }
+
     pub fn get(&self, coords: Coords) -> Option<T> {
-        if self.inside(&coords) { Some(self[&coords]) } else { None }
+        if self.inside(&coords) { self.cells.get(coords.to_idx(self.width)).copied() } else { None }
     }
 
     pub fn inside(&self, coords: &Coords) -> bool {
@@ -103,6 +127,12 @@ impl<T: Copy> Grid<T> {
 
     pub fn size(&self) -> usize {
         self.width * self.height
+    }
+}
+
+impl<T> IndexMut<&Coords> for Grid<T> {
+    fn index_mut(&mut self, coords: &Coords) -> &mut Self::Output {
+        &mut self.cells[coords.to_idx(self.width)]
     }
 }
 
