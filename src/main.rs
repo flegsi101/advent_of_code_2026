@@ -1,25 +1,27 @@
 mod utils;
 
-mod day1;
+mod day01;
+mod day02;
+mod day03;
+mod day04;
+mod day05;
+mod day06;
+mod day07;
+mod day08;
+mod day09;
 mod day10;
-mod day2;
-mod day3;
-mod day4;
-mod day5;
-mod day6;
-mod day7;
-mod day8;
-mod day9;
+mod day11;
 
 fn main() {
-    day1::run(true);
-    day2::run(true);
-    day3::run(true);
-    day4::run(true);
-    day5::run(true);
-    day6::run(true);
-    day7::run(true);
-    day8::run(true);
-    day9::run(true);
-    day10::run(false);
+    day01::run(true);
+    day02::run(true);
+    day03::run(true);
+    day04::run(true);
+    day05::run(true);
+    day06::run(true);
+    day07::run(true);
+    day08::run(true);
+    day09::run(true);
+    day10::run(true);
+    day11::run(false);
 }

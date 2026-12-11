@@ -1,6 +1,6 @@
 use std::{collections::HashMap, fs::read_to_string};
 
-use crate::day6::lights::Lights;
+use crate::day06::lights::Lights;
 
 mod light;
 mod lights;

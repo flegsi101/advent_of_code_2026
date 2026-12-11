@@ -3,7 +3,7 @@ use std::{
     fs::read_to_string,
 };
 
-use crate::day9::{
+use crate::day09::{
     Connectivity::Required,
     Validity::{Invalid, Match, Possible},
 };

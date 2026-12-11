@@ -73,16 +73,12 @@ impl Button {
 }
 
 fn parse_num(c: &Captures<'_>, pos: usize) -> Result<usize, ParseButtonError> {
-    if let Ok(num) = c[pos].parse() {
-        Ok(num)
-    } else {
-        Err(ParseButtonError)
-    }
+    if let Ok(num) = c[pos].parse() { Ok(num) } else { Err(ParseButtonError) }
 }
 
 #[cfg(test)]
 mod test {
-    use crate::day5::button::Button;
+    use crate::day05::button::Button;
 
     #[test]
     fn test_from_str_append() {

@@ -8,11 +8,7 @@ struct Map {
 
 impl Map {
     fn new(width: usize, height: usize) -> Self {
-        Self {
-            width: width,
-            height: height,
-            data: vec![char::default(); width * height],
-        }
+        Self { width: width, height: height, data: vec![char::default(); width * height] }
     }
 
     fn set(&mut self, row: usize, col: usize, value: char) -> Result<(), String> {

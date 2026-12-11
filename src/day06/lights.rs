@@ -1,6 +1,6 @@
 use std::{collections::HashMap, str::FromStr};
 
-use crate::day6::light::Light;
+use crate::day06::light::Light;
 
 pub struct Lights {
     lights: HashMap<usize, Light>,
@@ -38,13 +38,7 @@ impl FromStr for Lights {
             .collect();
 
         for (from, to) in reverse {
-            lights
-                .entry(from)
-                .or_insert(Light {
-                    num: from,
-                    connections: Vec::new(),
-                })
-                .connect(to);
+            lights.entry(from).or_insert(Light { num: from, connections: Vec::new() }).connect(to);
         }
 
         Ok(Lights { lights: lights })
@@ -53,11 +47,7 @@ impl FromStr for Lights {
 
 impl Lights {
     fn get_light(&self, num: &usize) -> &Light {
-        if let Some(light) = self.lights.get(num) {
-            light
-        } else {
-            panic!("light {num} not found")
-        }
+        if let Some(light) = self.lights.get(num) { light } else { panic!("light {num} not found") }
     }
 
     pub fn get_filtered_neighbours(
@@ -79,20 +69,15 @@ impl Lights {
     pub fn build_grid(&self) -> Grid {
         let mut grid: Vec<Vec<usize>> = Vec::from([self.top_edge()]);
         let mut row = 0;
-        while let Some(light) = self.next_edge_point(
-            &grid[row],
-            if row > 0 { Some(&grid[row - 1]) } else { None },
-        ) {
+        while let Some(light) =
+            self.next_edge_point(&grid[row], if row > 0 { Some(&grid[row - 1]) } else { None })
+        {
             let path = self.next_path(light, &grid[row]);
             grid.push(path);
             row += 1;
         }
 
-        Grid {
-            width: grid[0].len(),
-            height: grid.len(),
-            data: grid,
-        }
+        Grid { width: grid[0].len(), height: grid.len(), data: grid }
     }
 
     fn next_edge_point(&self, current: &Vec<usize>, prev: Option<&Vec<usize>>) -> Option<usize> {
@@ -141,12 +126,8 @@ impl Lights {
     }
 
     fn find_corners(&self) -> Vec<usize> {
-        let mut corners: Vec<usize> = self
-            .lights
-            .values()
-            .filter(|l| l.is_corner())
-            .map(|l| l.num)
-            .collect();
+        let mut corners: Vec<usize> =
+            self.lights.values().filter(|l| l.is_corner()).map(|l| l.num).collect();
         corners.sort();
         corners
     }
