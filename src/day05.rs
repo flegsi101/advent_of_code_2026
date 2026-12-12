@@ -2,13 +2,20 @@ mod button;
 
 use std::collections::{HashSet, VecDeque};
 
-use crate::day05::button::Button;
+use crate::{Day, day05::button::Button};
 
-pub fn run(disabled: bool) {
-    if disabled {
-        return;
+#[derive(Default)]
+pub struct Day5;
+
+impl Day for Day5 {
+    fn part1(&self) {}
+
+    fn part2(&self) {
+        run();
     }
+}
 
+pub fn run() {
     println!("--- Day 5: Rhythmic Factory ---");
 
     let buttons: Vec<Button> = "[6] [*8] [9] [oct] [bksp] [*9] [/3] [0->5] [1->9]"

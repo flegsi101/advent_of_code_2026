@@ -1,4 +1,5 @@
 use crate::{
+    Day,
     day10::Content::{Crystal, Path, Robot, Shelter},
     utils::grid::{Cell, Coords, Grid},
 };
@@ -8,6 +9,19 @@ use std::{
     collections::{BinaryHeap, HashMap},
     fs::read_to_string,
 };
+
+#[derive(Default)]
+pub struct Day10;
+
+impl Day for Day10 {
+    fn part1(&self) {
+        todo!()
+    }
+
+    fn part2(&self) {
+        run();
+    }
+}
 
 type Region = Grid<Content>;
 
@@ -55,11 +69,7 @@ impl Content {
     }
 }
 
-pub fn run(disabled: bool) {
-    if disabled {
-        return;
-    }
-
+pub fn run() {
     let regions = read_input("res/day10.txt");
     let result: usize = regions.iter().map(|r| fewest_instructions_for_region(&r)).product();
     println!("result: {result}");

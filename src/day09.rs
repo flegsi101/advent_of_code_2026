@@ -3,10 +3,26 @@ use std::{
     fs::read_to_string,
 };
 
-use crate::day09::{
-    Connectivity::Required,
-    Validity::{Invalid, Match, Possible},
+use crate::{
+    Day,
+    day09::{
+        Connectivity::Required,
+        Validity::{Invalid, Match, Possible},
+    },
 };
+
+#[derive(Default)]
+pub struct Day9;
+
+impl Day for Day9 {
+    fn part1(&self) {
+        todo!()
+    }
+
+    fn part2(&self) {
+        run();
+    }
+}
 
 #[derive(Debug, PartialEq, PartialOrd)]
 enum Connectivity {
@@ -319,11 +335,7 @@ impl Display for Pcb {
     }
 }
 
-pub fn run(disabled: bool) {
-    if disabled {
-        return;
-    }
-
+pub fn run() {
     let mut pcb = Pcb::read("res/day9.txt");
     loop {
         let before = pcb.count_broken();

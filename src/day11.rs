@@ -4,7 +4,23 @@ use std::{
     fs::read_to_string,
 };
 
-use crate::day11::Condition::{Gt, Lt};
+use crate::{
+    Day,
+    day11::Condition::{Gt, Lt},
+};
+
+#[derive(Default)]
+pub struct Day11;
+
+impl Day for Day11 {
+    fn part1(&self) {
+        todo!()
+    }
+
+    fn part2(&self) {
+        run();
+    }
+}
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 enum Condition {
@@ -152,11 +168,7 @@ impl Instruction {
     }
 }
 
-pub fn run(disabled: bool) {
-    if disabled {
-        return;
-    }
-
+pub fn run() {
     let input = read_to_string("res/day11.txt").unwrap();
     let mut instructions: Vec<Instruction> =
         input.lines().map(|line| Instruction::parse(line)).collect();

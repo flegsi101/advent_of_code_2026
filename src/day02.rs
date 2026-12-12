@@ -1,12 +1,21 @@
 use std::fs::read_to_string;
 
+use crate::Day;
+
 const WAYPOINTS: &str = "roygbv";
 
-pub fn run(disabled: bool) {
-    if disabled {
-        return;
-    }
+#[derive(Default)]
+pub struct Day2;
 
+impl Day for Day2 {
+    fn part1(&self) {}
+
+    fn part2(&self) {
+        run();
+    }
+}
+
+fn run() {
     println!("--- Day 2: Fulminating Farmland ---");
 
     println!("Part 1");

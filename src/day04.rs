@@ -1,13 +1,20 @@
 use std::fs::read_to_string;
 
-pub fn run(disabled: bool) {
-    if disabled {
-        return;
-    }
+use crate::Day;
 
-    let input = read_to_string("res/day4.txt")
-        .unwrap()
-        .replace(['\n', '\r'], "");
+#[derive(Default)]
+pub struct Day4;
+
+impl Day for Day4 {
+    fn part1(&self) {}
+
+    fn part2(&self) {
+        run();
+    }
+}
+
+pub fn run() {
+    let input = read_to_string("res/day4.txt").unwrap().replace(['\n', '\r'], "");
 
     println!("Costs: {}", min_cost(&input));
 }

@@ -1,5 +1,18 @@
 use std::{cmp::min, collections::HashSet, fs::read_to_string};
 
+use crate::Day;
+
+#[derive(Default)]
+pub struct Day3;
+
+impl Day for Day3 {
+    fn part1(&self) {}
+
+    fn part2(&self) {
+        run();
+    }
+}
+
 struct Map {
     width: usize,
     height: usize,
@@ -38,10 +51,7 @@ impl Map {
     }
 }
 
-pub fn run(disabled: bool) {
-    if disabled {
-        return;
-    }
+fn run() {
     println!("--- Day 3: Foggy Forest ---");
 
     let input = read_to_string("res/day3/input.txt").unwrap();

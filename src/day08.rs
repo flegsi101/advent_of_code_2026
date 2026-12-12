@@ -1,17 +1,25 @@
-pub fn run(disabled: bool) {
-    if disabled {
-        return;
+use crate::Day;
+
+#[derive(Default)]
+pub struct Day8;
+
+impl Day for Day8 {
+    fn part1(&self) {
+        todo!()
     }
 
+    fn part2(&self) {
+        run();
+    }
+}
+
+pub fn run() {
     let password = dbg!(generate("vpfbcgqd", 1400 + 100000000000000, 16));
     println!("{password}");
 }
 
 fn generate(seed: &str, start: usize, length: usize) -> String {
-    (0..length)
-        .into_iter()
-        .map(|i| get_char_for_position(seed, start - 1 + i))
-        .collect()
+    (0..length).into_iter().map(|i| get_char_for_position(seed, start - 1 + i)).collect()
 }
 
 fn get_char_for_position(seed: &str, pos: usize) -> char {

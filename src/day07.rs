@@ -4,6 +4,21 @@ use std::{
     ops::{Add, Mul, Sub},
 };
 
+use crate::Day;
+
+#[derive(Default)]
+pub struct Day7;
+
+impl Day for Day7 {
+    fn part1(&self) {
+        todo!()
+    }
+
+    fn part2(&self) {
+        run();
+    }
+}
+
 #[derive(Debug, Clone)]
 struct Expr {
     constant: (f64, f64),
@@ -12,17 +27,11 @@ struct Expr {
 
 impl Expr {
     fn number(num: (f64, f64)) -> Self {
-        Expr {
-            constant: num,
-            terms: HashMap::new(),
-        }
+        Expr { constant: num, terms: HashMap::new() }
     }
 
     fn var(name: &str) -> Self {
-        Expr {
-            constant: (0.0, 0.0),
-            terms: HashMap::from([(name.to_owned(), 1.0)]),
-        }
+        Expr { constant: (0.0, 0.0), terms: HashMap::from([(name.to_owned(), 1.0)]) }
     }
 
     fn substitute(&self, name: &str, value: &Expr) -> Self {
@@ -77,19 +86,13 @@ impl Mul<Expr> for f64 {
     }
 }
 
-pub fn run(disabled: bool) {
-    if disabled {
-        return;
-    }
-
+pub fn run() {
     let input = read_to_string("res/day7.txt").unwrap();
     let mut expressions: Vec<Expr> = input.lines().map(|l| parse_line(l)).collect();
     let mut solutions: Vec<(String, Expr)> = Vec::new();
 
     while !expressions.is_empty() {
-        let idx = (0..expressions.len())
-            .min_by_key(|&i| expressions[i].terms.len())
-            .unwrap();
+        let idx = (0..expressions.len()).min_by_key(|&i| expressions[i].terms.len()).unwrap();
         let expr = expressions.swap_remove(idx);
         if expr.terms.is_empty() {
             continue;
@@ -113,10 +116,7 @@ pub fn run(disabled: bool) {
     }
 
     let map: HashMap<String, Expr> = solutions.into_iter().collect();
-    let x_wert = map
-        .get("X")
-        .filter(|e| e.terms.is_empty())
-        .map(|e| e.constant);
+    let x_wert = map.get("X").filter(|e| e.terms.is_empty()).map(|e| e.constant);
     dbg!(x_wert);
 }
 

@@ -1,15 +1,22 @@
 use std::{collections::HashMap, fs::read_to_string};
 
-use crate::day06::lights::Lights;
+use crate::{Day, day06::lights::Lights};
 
 mod light;
 mod lights;
 
-pub fn run(disabled: bool) {
-    if disabled {
-        return;
-    }
+#[derive(Default)]
+pub struct Day6;
 
+impl Day for Day6 {
+    fn part1(&self) {}
+
+    fn part2(&self) {
+        run();
+    }
+}
+
+pub fn run() {
     let input = read_to_string("res/day6.txt").unwrap();
 
     let lights: Lights = input.parse().unwrap();
