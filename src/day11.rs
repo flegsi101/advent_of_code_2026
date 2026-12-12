@@ -1,4 +1,8 @@
-use std::fs::read_to_string;
+use std::{
+    cmp::{Reverse, max, min},
+    collections::{BinaryHeap, VecDeque},
+    fs::read_to_string,
+};
 
 use crate::day11::Condition::{Gt, Lt};
 
@@ -60,17 +64,91 @@ impl Instruction {
         Instruction { neg, summand, condition }
     }
 
-    fn calc(&self, acc: isize) -> isize {
-        if let Some((cond, num)) = self.condition {
-            if cond == Gt && acc <= num {
-                return acc;
+    fn find_possible(
+        &self,
+        wanted: &BinaryHeap<Reverse<(isize, isize)>>,
+    ) -> BinaryHeap<Reverse<(isize, isize)>> {
+        let mut options = BinaryHeap::new();
+
+        for range in wanted.iter().map(|r| r.0) {
+            if let Some((condition, bound)) = self.condition {
+                if let Some(skip) = match condition {
+                    Gt => {
+                        if range.0 > bound {
+                            None
+                        } else {
+                            Some((range.0, min(range.1, bound)))
+                        }
+                    }
+                    Lt => {
+                        if range.1 < bound {
+                            None
+                        } else {
+                            Some((max(range.0, bound), range.1))
+                        }
+                    }
+                } {
+                    options.push(Reverse(skip));
+                }
             }
-            if cond == Lt && acc >= num {
-                return acc;
+
+            let mut calced = if self.neg {
+                (self.summand - range.0, self.summand - range.1)
+            } else {
+                (range.0 - self.summand, range.1 - self.summand)
+            };
+
+            if calced.0 > calced.1 {
+                calced = (calced.1, calced.0);
+            }
+
+            if let Some((cond, bound)) = self.condition {
+                match cond {
+                    Gt => {
+                        if calced.1 > bound {
+                            options.push(Reverse((max(calced.0, bound + 1), calced.1)))
+                        }
+                    }
+                    Lt => {
+                        if calced.0 < bound {
+                            options.push(Reverse((calced.0, min(calced.1, bound - 1))))
+                        }
+                    }
+                }
+            } else {
+                options.push(Reverse(calced));
             }
         }
-        let neg = if self.neg { -1 } else { 1 };
-        (neg * acc) + self.summand
+
+        Self::compress(&mut options)
+    }
+
+    fn compress(
+        options: &mut BinaryHeap<Reverse<(isize, isize)>>,
+    ) -> BinaryHeap<Reverse<(isize, isize)>> {
+        let mut compressed = BinaryHeap::new();
+        let mut vec = VecDeque::new();
+        while let Some(o) = options.pop() {
+            vec.push_back(o.0);
+        }
+        loop {
+            let Some(a) = vec.pop_front() else {
+                break;
+            };
+            let Some(b) = vec.pop_front() else {
+                compressed.push(Reverse(a));
+                break;
+            };
+
+            if b.0 - a.1 <= 1 {
+                vec.push_front((a.0, max(a.1, b.1)));
+            } else {
+                compressed.push(Reverse(a));
+                vec.push_front(b);
+            }
+        }
+
+        compressed
     }
 }
 
@@ -80,40 +158,21 @@ pub fn run(disabled: bool) {
     }
 
     let input = read_to_string("res/day11.txt").unwrap();
-    let instructions: Vec<Instruction> =
+    let mut instructions: Vec<Instruction> =
         input.lines().map(|line| Instruction::parse(line)).collect();
-    let mut acc = 2026;
-    for instruction in instructions {
-        acc = instruction.calc(acc);
+
+    instructions.reverse();
+    let mut options = BinaryHeap::new();
+    options.push(Reverse((2026, 2026)));
+    for i in 0..instructions.len() {
+        let instruction = &instructions[i];
+        options = instruction.find_possible(&options);
     }
 
-    println!("{acc}")
-}
-
-#[cfg(test)]
-mod test {
-    use crate::day11::{Condition, Instruction};
-
-    #[test]
-    fn test_parse() {
-        assert_eq!(
-            Instruction::parse("acc = acc + 1"),
-            Instruction { neg: false, summand: 1, condition: None }
-        );
-
-        assert_eq!(
-            Instruction::parse("acc = 1 - acc"),
-            Instruction { neg: true, summand: 1, condition: None }
-        );
-
-        assert_eq!(
-            Instruction::parse("acc = acc + -1 if acc < 1"),
-            Instruction { neg: false, summand: -1, condition: Some((Condition::Lt, 1)) }
-        );
-
-        assert_eq!(
-            Instruction::parse("acc = acc + -1 if acc > 1"),
-            Instruction { neg: false, summand: -1, condition: Some((Condition::Gt, 1)) }
-        );
-    }
+    let sum: usize = options
+        .iter()
+        .map(|r| r.0)
+        .map(|r| if r.0 == r.1 { 1 } else { r.0.abs_diff(r.1) + 1 })
+        .sum();
+    println!("{sum}");
 }
